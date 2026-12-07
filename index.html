@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b0d">
+  <meta name="description" content="TOKYO RPG — entre na operação, complete missões e suba no ranking.">
+  <title>TOKYO RPG | V2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">T</span><span>TOKYO<span class="red">RPG</span><small>OPERAÇÃO V2.0</small></span></a>
+    <div class="top-actions"><span class="live-dot">SISTEMA ONLINE</span><button id="logoutBtn" class="btn btn-ghost hidden">SAIR</button></div>
+  </header>
+
+  <main>
+    <section id="authView" class="hero-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> RECRUTAMENTO ABERTO</div>
+        <h1>O PLANO<br>COMEÇA <span class="red">AGORA.</span></h1>
+        <p>Monte seu personagem, cumpra operações e construa sua reputação. Cada decisão conta.</p>
+        <div class="hero-stats"><div><strong>V2.0</strong><small>NOVA OPERAÇÃO</small></div><div><strong>ONLINE</strong><small>MUNDO TOKYO</small></div><div><strong>∞</strong><small>POSSIBILIDADES</small></div></div>
+      </div>
+      <div class="auth-card">
+        <div class="card-top"><span class="eyebrow">ACESSO RESTRITO</span><span class="version">TOKYO / 02</span></div>
+        <div class="tabs"><button class="tab active" data-tab="login">ENTRAR</button><button class="tab" data-tab="register">CRIAR CONTA</button></div>
+        <form id="loginForm" class="auth-form">
+          <label>E-MAIL<input name="email" type="email" placeholder="seu@email.com" autocomplete="email" required></label>
+          <label>SENHA<input name="password" type="password" placeholder="Sua senha" autocomplete="current-password" required></label>
+          <button class="btn btn-red full" type="submit">ACESSAR O SISTEMA <span>↗</span></button>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <label>NOME DE AGENTE<input name="name" maxlength="32" placeholder="Como quer ser chamado?" required></label>
+          <label>E-MAIL<input name="email" type="email" placeholder="seu@email.com" autocomplete="email" required></label>
+          <label>SENHA <small>(mínimo 8 caracteres)</small><input name="password" type="password" minlength="8" placeholder="Crie uma senha" autocomplete="new-password" required></label>
+          <button class="btn btn-red full" type="submit">INICIAR RECRUTAMENTO <span>↗</span></button>
+        </form>
+        <p class="form-note">Ao continuar, você cria uma conta de jogo com créditos virtuais sem valor real.</p>
+        <div id="authMessage" class="message" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="gameView" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow"><span></span> CENTRAL DE OPERAÇÕES</div><h1>BOA NOITE, <span id="playerName" class="red">AGENTE</span>.</h1><p class="muted">Seu próximo movimento começa aqui.</p></div><div class="level-box"><small>NÍVEL</small><strong id="levelValue">1</strong><span id="xpValue">0 XP</span></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">◈</span><small>SALDO DA CARTEIRA</small><strong id="coinsValue">150</strong><em>CRÉDITOS TOKYO</em></article>
+        <article class="stat-card"><span class="stat-icon">✦</span><small>EXPERIÊNCIA</small><strong id="xpCard">0 XP</strong><em>PRÓXIMO NÍVEL A CADA 200 XP</em></article>
+        <article class="stat-card"><span class="stat-icon">▣</span><small>MISSÕES CONCLUÍDAS</small><strong id="missionsValue">0</strong><em>OPERAÇÕES FINALIZADAS</em></article>
+      </div>
+      <nav class="game-nav"><button class="nav-btn active" data-section="missions">MISSÕES</button><button class="nav-btn" data-section="shop">MERCADO</button><button class="nav-btn" data-section="inventory">INVENTÁRIO</button><button class="nav-btn" data-section="ranking">RANKING</button><button id="adminNav" class="nav-btn hidden" data-section="admin">ADMIN</button></nav>
+      <section id="missionsSection" class="content-section"><div class="section-heading"><div><span class="eyebrow">OBJETIVOS ATIVOS</span><h2>OPERAÇÕES</h2></div><span class="count-label">RECOMPENSAS EM CRÉDITOS</span></div><div id="missionsList" class="mission-grid"></div></section>
+      <section id="shopSection" class="content-section hidden"><div class="section-heading"><div><span class="eyebrow">EQUIPAMENTO</span><h2>MERCADO TOKYO</h2></div></div><div id="shopList" class="shop-grid"></div></section>
+      <section id="inventorySection" class="content-section hidden"><div class="section-heading"><div><span class="eyebrow">SEUS RECURSOS</span><h2>INVENTÁRIO</h2></div></div><div id="inventoryList" class="inventory-grid"></div></section>
+      <section id="rankingSection" class="content-section hidden"><div class="section-heading"><div><span class="eyebrow">OS MAIS PREPARADOS</span><h2>RANKING</h2></div></div><div id="rankingList" class="ranking-list"></div></section>
+      <section id="adminSection" class="content-section hidden"><div class="section-heading"><div><span class="eyebrow">CONTROLE CENTRAL</span><h2>ADMINISTRAÇÃO</h2></div></div><div class="admin-grid"><div class="panel"><h3>CRIAR MISSÃO</h3><form id="missionForm"><label>TÍTULO<input name="title" required maxlength="80"></label><label>DESCRIÇÃO<input name="description" required maxlength="240"></label><div class="two-fields"><label>CRÉDITOS<input name="reward" type="number" min="0" max="5000" required></label><label>XP<input name="xp" type="number" min="0" max="5000" required></label></div><button class="btn btn-red full">PUBLICAR MISSÃO</button></form></div><div class="panel"><h3>JOGADORES</h3><div id="adminUsers"></div></div></div><div class="panel admin-missions"><h3>GERENCIAR MISSÕES</h3><div id="adminMissions"></div></div></section>
+      <div id="gameMessage" class="message" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer><span>TOKYO RPG <b>V2.0</b></span><span>ESTRATÉGIA • EQUIPE • REPUTAÇÃO</span><span>JOGO FICTÍCIO / CRÉDITOS SEM VALOR REAL</span></footer>
+</body>
+</html>
