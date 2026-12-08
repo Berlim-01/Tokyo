@@ -1,107 +1,207 @@
 
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
 <title>TOKYO RPG 2.0</title>
 
 <style>
+:root{
+ --bg:#09090d;
+ --panel:#15151d;
+ --panel2:#20202a;
+ --red:#e63946;
+ --red2:#a91627;
+ --text:#fff;
+ --muted:#a4a4b2;
+ --border:#30303c;
+}
 *{box-sizing:border-box}
-
 body{
  margin:0;
- background:#08090d;
- color:white;
+ background:var(--bg);
+ color:var(--text);
  font-family:Arial,sans-serif;
 }
-
 header{
- background:#101116;
- padding:22px;
+ background:linear-gradient(120deg,#16090d,#260b12,#101015);
+ padding:22px 15px;
  text-align:center;
- border-bottom:2px solid #e63946;
+ border-bottom:2px solid var(--red);
 }
-
 header h1{
- color:#e63946;
+ margin:0;
+ color:var(--red);
  letter-spacing:5px;
- margin:5px;
  font-size:30px;
 }
-
 header p{
- color:#999;
- font-size:12px;
+ color:#aaa;
+ font-size:11px;
  letter-spacing:3px;
 }
-
-main{
- max-width:700px;
- margin:25px auto;
+.credit{
+ color:#f1a0a7;
+ font-size:12px;
+ margin-top:12px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.layout{
+ max-width:1050px;
+ margin:auto;
  padding:15px;
 }
-
-.card{
- background:#14151c;
- border:1px solid #30313b;
- border-radius:12px;
- padding:22px;
- margin-bottom:18px;
- box-shadow:0 5px 20px #0008;
+.status{
+ background:#15151d;
+ border:1px solid var(--border);
+ padding:12px;
+ border-radius:9px;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:15px;
+ color:#aaa;
+ font-size:12px;
 }
-
-h2{color:#e63946}
-
+nav{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ margin-bottom:18px;
+}
+nav button{
+ background:#1a1a23;
+ color:#bbb;
+ border:1px solid #30303b;
+ padding:12px 5px;
+ border-radius:8px;
+ font-size:12px;
+}
+nav button.active{
+ background:var(--red);
+ color:white;
+ border-color:var(--red);
+}
+.tab{display:none}
+.tab.active{display:block}
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:19px;
+ margin-bottom:15px;
+}
+h2,h3{color:var(--red)}
+h2{font-size:20px}
+p{line-height:1.6}
 input,select{
+ display:block;
  width:100%;
  padding:14px;
+ background:#09090e;
+ color:white;
+ border:1px solid #444451;
+ border-radius:8px;
  margin:9px 0;
- background:#090a0e;
- color:white;
- border:1px solid #454650;
- border-radius:7px;
 }
-
 button{
- width:100%;
- padding:15px;
- background:#e63946;
- color:white;
- border:0;
- border-radius:7px;
- font-weight:bold;
- margin-top:10px;
  cursor:pointer;
 }
-
-button:hover{background:#b91f2c}
-
-.secondary{
- background:#292b35;
+.action{
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:8px;
+ background:var(--red);
+ color:white;
+ font-weight:bold;
+ margin-top:9px;
 }
-
-small{color:#92929d}
-
-.hidden{display:none}
-
+.action.secondary{background:#30303c}
+.action:disabled{opacity:.5}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:10px;
+}
 .stat{
- background:#20212a;
- padding:12px;
- border-radius:7px;
+ background:#20202a;
+ border:1px solid #343440;
+ padding:14px;
+ border-radius:9px;
+}
+.stat strong{
+ display:block;
+ color:var(--red);
+ font-size:22px;
+ margin-top:6px;
+}
+.mission,.item,.chapter{
+ background:#20202a;
+ padding:15px;
+ border:1px solid #343440;
+ border-radius:9px;
+ margin:10px 0;
+}
+.muted{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.tag{
+ display:inline-block;
+ background:#46131b;
+ color:#ffb1b7;
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:11px;
+}
+.progress{
+ height:9px;
+ background:#333;
+ border-radius:20px;
+ overflow:hidden;
+ margin:10px 0;
+}
+.progress div{
+ height:100%;
+ background:var(--red);
+ width:0%;
+}
+#musicFrame{
+ width:100%;
+ aspect-ratio:16/9;
+ border:0;
+ border-radius:10px;
+ background:#000;
+}
+.musicChoice{
+ background:#20202a;
+ padding:13px;
+ border:1px solid #383843;
+ border-radius:8px;
  margin:8px 0;
 }
-
-#resultado{
- color:#ff626d;
- font-weight:bold;
+.musicChoice button{
+ width:100%;
+ text-align:left;
+ padding:10px;
+ background:transparent;
+ border:0;
+ color:white;
 }
-
 footer{
  text-align:center;
- color:#777;
  padding:25px;
+ color:#777;
  font-size:12px;
+}
+@media(min-width:650px){
+ nav{grid-template-columns:repeat(5,1fr)}
+ header h1{font-size:38px}
 }
 </style>
 </head>
@@ -110,182 +210,920 @@ footer{
 
 <header>
 <h1>TOKYO RPG</h1>
-<p>OPERAÇÃO TOKYO • VERSÃO 2.0</p>
+<p>OPERAÇÃO TOKYO • SISTEMA RPG</p>
+<div class="credit">CRIADO POR YAMADA/BERLIM</div>
 </header>
 
-<main>
+<div class="layout">
 
-<div class="card" id="inicio">
-<h2>UM NOVO MUNDO COMEÇA AQUI</h2>
-<p>
-Você foi convocado para uma operação especial.
-Crie sua identidade e prepare-se para entrar no universo TOKYO.
-</p>
-
-<button onclick="abrirCriacao()">CRIAR PERSONAGEM</button>
+<div class="status">
+<span id="connection">● CONECTANDO...</span>
+<span id="playerStatus">PERSONAGEM: NÃO CRIADO</span>
 </div>
 
-<div class="card hidden" id="criacao">
+<nav id="navigation">
+<button class="active" data-tab="inicio">⌂ INÍCIO</button>
+<button data-tab="personagem">♟ PERSONAGEM</button>
+<button data-tab="historia">▤ HISTÓRIA</button>
+<button data-tab="missoes">⚑ MISSÕES</button>
+<button data-tab="inventario">▣ INVENTÁRIO</button>
+<button data-tab="loja">▤ MERCADO</button>
+<button data-tab="ranking">★ RANKING</button>
+<button data-tab="musicas">♫ MÚSICAS</button>
+<button data-tab="conquistas">◆ CONQUISTAS</button>
+<button data-tab="config">⚙ CONFIGURAÇÕES</button>
+</nav>
 
-<h2>CRIAR PERSONAGEM</h2>
+<!-- INICIO -->
 
-<p>Defina sua identidade dentro da operação.</p>
+<section class="tab active" id="inicio">
 
-<input id="nome" maxlength="20"
+<div class="card">
+<span class="tag">EDIÇÃO 2.0</span>
+<h2>Bem-vindo à Operação Tokyo</h2>
+<p>
+Uma nova história está prestes a começar.
+Você foi escolhido para participar de uma aventura
+cheia de mistérios, personagens e decisões.
+</p>
+<button class="action" onclick="abrir('personagem')">
+CRIAR MEU PERSONAGEM
+</button>
+</div>
+
+<div class="grid">
+<div class="stat">NÍVEL<strong id="homeLevel">0</strong></div>
+<div class="stat">XP<strong id="homeXP">0</strong></div>
+<div class="stat">CRÉDITOS<strong id="homeCoins">0</strong></div>
+<div class="stat">MISSÕES<strong id="homeMissions">0</strong></div>
+</div>
+
+<div class="card">
+<h2>Central de operações</h2>
+<p class="muted">Seu progresso aparece aqui quando você cria um personagem.</p>
+<div class="progress"><div id="xpBar"></div></div>
+<p id="homeMessage">Aguardando criação do personagem.</p>
+</div>
+
+<div class="card">
+<h2>Notícias do universo TOKYO</h2>
+<p>Nova edição 2.0 disponível.</p>
+<p>Novas missões, história e sistema de música.</p>
+</div>
+
+</section>
+
+<!-- PERSONAGEM -->
+
+<section class="tab" id="personagem">
+
+<div class="card" id="creationCard">
+<h2>Criação de personagem</h2>
+<p>Escolha sua identidade para entrar no universo TOKYO.</p>
+
+<input id="charName" maxlength="20"
 placeholder="Nome do personagem">
 
-<select id="classe">
+<select id="charClass">
 <option value="">Escolha sua classe</option>
-<option value="Estrategista">Estrategista</option>
-<option value="Especialista">Especialista</option>
-<option value="Explorador">Explorador</option>
-<option value="Líder">Líder</option>
+<option>Estrategista</option>
+<option>Especialista</option>
+<option>Explorador</option>
+<option>Líder</option>
 </select>
 
-<select id="especialidade">
+<select id="charSpecialty">
 <option value="">Escolha sua especialidade</option>
-<option value="Inteligência">Inteligência</option>
-<option value="Tecnologia">Tecnologia</option>
-<option value="Negociação">Negociação</option>
-<option value="Resistência">Resistência</option>
+<option>Inteligência</option>
+<option>Tecnologia</option>
+<option>Negociação</option>
+<option>Resistência</option>
 </select>
 
-<button onclick="criarPersonagem()">
+<button class="action" onclick="createCharacter()">
 CONFIRMAR PERSONAGEM
 </button>
 
-<button class="secondary" onclick="voltar()">
-VOLTAR
+<p id="createMessage" class="muted"></p>
+</div>
+
+<div class="card hidden" id="characterCard">
+<h2>Minha identidade</h2>
+<h3 id="charDisplay"></h3>
+
+<div class="grid">
+<div class="stat">CLASSE<strong id="classDisplay">-</strong></div>
+<div class="stat">ESPECIALIDADE<strong id="specialDisplay">-</strong></div>
+<div class="stat">NÍVEL<strong id="levelDisplay">1</strong></div>
+<div class="stat">XP<strong id="xpDisplay">0</strong></div>
+</div>
+
+<p class="muted">Seu personagem está salvo no banco de dados.</p>
+</div>
+
+</section>
+
+<!-- HISTORIA -->
+
+<section class="tab" id="historia">
+
+<div class="card">
+<span class="tag">CAMPANHA PRINCIPAL</span>
+<h2>O Projeto Tokyo</h2>
+
+<p>
+Uma cidade vive dias de tensão. Um misterioso grupo
+convida pessoas de diferentes habilidades para participar
+de um projeto secreto chamado Tokyo.
+</p>
+
+<p>
+No centro da história está uma figura conhecida apenas
+como Professor. Ele acredita que inteligência, confiança
+e trabalho em equipe podem mudar o destino de todos.
+</p>
+
+<p>
+Você acaba de receber uma mensagem misteriosa.
+Sua jornada começa agora.
+</p>
+</div>
+
+<div class="chapter">
+<h3>CAPÍTULO 1 — O CONVITE</h3>
+<p>
+Você chega a uma antiga estação. Uma mensagem aparece
+na tela de um dispositivo:
+</p>
+<blockquote>
+"Você foi escolhido. Antes de conhecer o plano,
+precisamos conhecer quem você realmente é."
+</blockquote>
+<button class="action" onclick="readChapter(1)">
+INICIAR CAPÍTULO
+</button>
+</div>
+
+<div class="chapter">
+<h3>CAPÍTULO 2 — A EQUIPE</h3>
+<p>
+Você conhece outros personagens. Cada pessoa tem uma
+história, uma habilidade e uma razão para estar ali.
+</p>
+<button class="action" onclick="readChapter(2)">
+DESBLOQUEAR CAPÍTULO
+</button>
+</div>
+
+<div class="chapter">
+<h3>CAPÍTULO 3 — O PRIMEIRO DESAFIO</h3>
+<p>
+Um enigma aparece. A equipe precisa trabalhar em conjunto
+para descobrir a próxima etapa da aventura.
+</p>
+<button class="action" onclick="readChapter(3)">
+DESBLOQUEAR CAPÍTULO
+</button>
+</div>
+
+<div class="chapter">
+<h3>CAPÍTULO 4 — CONFIANÇA</h3>
+<p>
+Uma escolha muda o relacionamento entre os integrantes.
+Nem todas as respostas são simples.
+</p>
+<button class="action" onclick="readChapter(4)">
+DESBLOQUEAR CAPÍTULO
+</button>
+</div>
+
+<div class="chapter">
+<h3>CAPÍTULO 5 — O DESTINO</h3>
+<p>
+O projeto chega a uma etapa decisiva. Suas escolhas
+anteriores começam a fazer diferença.
+</p>
+<button class="action" onclick="readChapter(5)">
+DESBLOQUEAR CAPÍTULO
+</button>
+</div>
+
+<div class="card">
+<h3 id="storyTitle">Sua história começa aqui</h3>
+<p id="storyText">Crie um personagem para iniciar.</p>
+<p class="muted" id="storyProgress">Capítulo 0 de 5</p>
+</div>
+
+</section>
+
+<!-- MISSOES -->
+
+<section class="tab" id="missoes">
+
+<div class="card">
+<h2>Central de missões</h2>
+<p>Complete desafios para receber créditos e XP.</p>
+<div id="missionList">
+Crie um personagem para carregar as missões.
+</div>
+</div>
+
+</section>
+
+<!-- INVENTARIO -->
+
+<section class="tab" id="inventario">
+
+<div class="card">
+<h2>Meu inventário</h2>
+<p>Itens adquiridos no mercado.</p>
+<div id="inventoryList">
+Nenhum item encontrado.
+</div>
+</div>
+
+</section>
+
+<!-- LOJA -->
+
+<section class="tab" id="loja">
+
+<div class="card">
+<h2>Mercado TOKYO</h2>
+<p>Use seus créditos para adquirir itens virtuais.</p>
+<h3>Seus créditos: <span id="shopCoins">0</span></h3>
+
+<div class="item">
+<strong>Kit de agente</strong>
+<p class="muted">Um kit especial para sua coleção.</p>
+<span class="tag">80 créditos</span>
+<button class="action" onclick="buy('Kit de agente')">COMPRAR</button>
+</div>
+
+<div class="item">
+<strong>Dossiê secreto</strong>
+<p class="muted">Um documento especial do universo TOKYO.</p>
+<span class="tag">120 créditos</span>
+<button class="action" onclick="buy('Dossiê secreto')">COMPRAR</button>
+</div>
+
+<div class="item">
+<strong>Emblema Tokyo</strong>
+<p class="muted">Um emblema comemorativo.</p>
+<span class="tag">200 créditos</span>
+<button class="action" onclick="buy('Emblema Tokyo')">COMPRAR</button>
+</div>
+
+<p id="shopMessage" class="muted"></p>
+</div>
+
+</section>
+
+<!-- RANKING -->
+
+<section class="tab" id="ranking">
+
+<div class="card">
+<h2>Ranking global</h2>
+<p>Personagens com maior nível de experiência.</p>
+<div id="rankingList">Carregando ranking...</div>
+<button class="action secondary" onclick="loadRanking()">
+ATUALIZAR RANKING
+</button>
+</div>
+
+</section>
+
+<!-- MUSICAS -->
+
+<section class="tab" id="musicas">
+
+<div class="card">
+<h2>♫ TOKYO MUSIC PLAYER</h2>
+<p class="muted">Trilha sonora da sua aventura.</p>
+
+<div class="musicChoice">
+<strong>BELLA CIAO</strong>
+<p class="muted">Manu Pilas • La Casa de Papel</p>
+<button onclick="playMusic(0)">▶ REPRODUZIR</button>
+</div>
+
+<div class="musicChoice">
+<strong>MC VN CRIA</strong>
+<p class="muted">Ritmo Era Uma Vez</p>
+<button onclick="playMusic(1)">▶ REPRODUZIR</button>
+</div>
+
+<div class="musicChoice">
+<strong>RESENHA DOS AMIGOS</strong>
+<p class="muted">Resenha dos Amigos 2.0</p>
+<button onclick="playMusic(2)">▶ REPRODUZIR</button>
+</div>
+
+<h3 id="musicTitle">Nenhuma música selecionada</h3>
+
+<iframe
+id="musicFrame"
+src="about:blank"
+title="Player de música do YouTube"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen>
+</iframe>
+
+<p class="muted">
+A reprodução depende da disponibilidade do vídeo e
+das regras do YouTube. Use os controles do próprio player.
+</p>
+
+<button class="action secondary" onclick="stopMusic()">
+PARAR MÚSICA
 </button>
 
-<p id="resultado"></p>
 </div>
 
-<div class="card hidden" id="painel">
+</section>
 
-<h2>PERSONAGEM CRIADO</h2>
+<!-- CONQUISTAS -->
 
-<h3 id="personagemNome"></h3>
+<section class="tab" id="conquistas">
 
-<div class="stat">
-Classe: <span id="personagemClasse"></span>
+<div class="card">
+<h2>Conquistas</h2>
+
+<div class="item">
+<strong>Primeira identidade</strong>
+<p class="muted">Crie seu primeiro personagem.</p>
+<span class="tag" id="achievement1">BLOQUEADA</span>
 </div>
 
-<div class="stat">
-Especialidade: <span id="personagemEspecialidade"></span>
+<div class="item">
+<strong>Primeira missão</strong>
+<p class="muted">Complete uma missão.</p>
+<span class="tag" id="achievement2">BLOQUEADA</span>
 </div>
 
-<div class="stat">Nível: 1</div>
-<div class="stat">Experiência: 0 XP</div>
-<div class="stat">Créditos: 100</div>
+<div class="item">
+<strong>Veterano Tokyo</strong>
+<p class="muted">Alcance o nível 5.</p>
+<span class="tag" id="achievement3">BLOQUEADA</span>
+</div>
 
-<button onclick="iniciarJogo()">ENTRAR NA OPERAÇÃO</button>
+</div>
 
-<button class="secondary" onclick="novoPersonagem()">
-TROCAR PERSONAGEM
+</section>
+
+<!-- CONFIG -->
+
+<section class="tab" id="config">
+
+<div class="card">
+<h2>Configurações</h2>
+
+<p>Identificador do personagem:</p>
+<input id="characterId" readonly>
+
+<button class="action secondary" onclick="copyId()">
+COPIAR IDENTIFICADOR
 </button>
 
-</div>
+<p class="muted">
+Guarde esse identificador. Ele permite recuperar
+seu personagem em outro navegador.
+</p>
 
-<div class="card hidden" id="operacao">
-
-<h2>OPERAÇÃO INICIADA</h2>
-
-<p>Bem-vindo à equipe TOKYO.</p>
-
-<div class="stat">Missão: O início da operação</div>
-<div class="stat">Status: Aguardando novas missões</div>
-
-<p>Em breve: sistema de missões, inventário, loja e evolução.</p>
+<button class="action secondary" onclick="refreshGame()">
+ATUALIZAR DADOS
+</button>
 
 </div>
 
 <div class="card">
-<h2>SOBRE O TOKYO RPG</h2>
-<p>Um universo de aventuras, escolhas e operações.</p>
-<small>TOKYO SYSTEM • RPG 2.0</small>
+<h2>Sobre</h2>
+<p>TOKYO RPG 2.0</p>
+<p>CRIADO POR YAMADA/BERLIM</p>
+<p class="muted">Sistema de aventuras e personagens.</p>
 </div>
 
-</main>
+</section>
+
+</div>
 
 <footer>
-TOKYO RPG © 2026
+TOKYO RPG 2.0<br>
+CRIADO POR YAMADA/BERLIM
 </footer>
 
 <script>
 
-function abrirCriacao(){
- document.getElementById("inicio").classList.add("hidden");
- document.getElementById("criacao").classList.remove("hidden");
+const API = '/api';
+
+let character = null;
+let missions = [];
+let inventory = [];
+
+const musicTracks = [
+ {
+  title:'Bella Ciao - Manu Pilas',
+  id:'R551FjiULc0'
+ },
+ {
+  title:'MC VN Cria - Ritmo Era Uma Vez',
+  id:'MrrXzgUQy68'
+ },
+ {
+  title:'Resenha dos Amigos 2.0',
+  id:'LfKZTO1HyPU'
+ }
+];
+
+function abrir(tab){
+
+ document.querySelectorAll('.tab').forEach(x=>{
+  x.classList.remove('active');
+ });
+
+ document.querySelectorAll('nav button').forEach(x=>{
+  x.classList.remove('active');
+ });
+
+ const section=document.getElementById(tab);
+ if(section) section.classList.add('active');
+
+ const button=document.querySelector(
+  'nav button[data-tab="'+tab+'"]'
+ );
+
+ if(button) button.classList.add('active');
+
 }
 
-function voltar(){
- document.getElementById("criacao").classList.add("hidden");
- document.getElementById("inicio").classList.remove("hidden");
+document.querySelectorAll('nav button').forEach(button=>{
+ button.addEventListener('click',()=>{
+  abrir(button.dataset.tab);
+ });
+});
+
+async function request(url,options={}){
+
+ const response=await fetch(API+url,{
+  ...options,
+  headers:{
+   'Content-Type':'application/json',
+   ...(options.headers||{})
+  }
+ });
+
+ const data=await response.json().catch(()=>({}));
+
+ if(!response.ok){
+  throw new Error(data.error||'Erro no servidor.');
+ }
+
+ return data;
 }
 
-function criarPersonagem(){
+async function checkServer(){
 
- let nome=document.getElementById("nome").value.trim();
- let classe=document.getElementById("classe").value;
- let especialidade=document.getElementById("especialidade").value;
+ try{
+  await request('/health');
 
- if(!nome || !classe || !especialidade){
-  document.getElementById("resultado").innerText=
-  "Preencha todos os campos!";
+  document.getElementById('connection').innerText=
+  '● SERVIDOR ONLINE';
+
+  document.getElementById('connection').style.color='#48d597';
+
+ }catch(error){
+
+  document.getElementById('connection').innerText=
+  '● SERVIDOR OFFLINE';
+
+  document.getElementById('connection').style.color='#ff626d';
+
+ }
+
+}
+
+async function createCharacter(){
+
+ const name=document.getElementById('charName').value.trim();
+ const cls=document.getElementById('charClass').value;
+ const specialty=document.getElementById('charSpecialty').value;
+ const message=document.getElementById('createMessage');
+
+ if(!name||!cls||!specialty){
+  message.innerText='Preencha todos os campos.';
   return;
  }
 
- let personagem={
-  nome:nome,
-  classe:classe,
-  especialidade:especialidade,
-  nivel:1,
-  xp:0,
-  creditos:100
+ message.innerText='Criando personagem...';
+
+ try{
+
+  const data=await request('/characters',{
+   method:'POST',
+   body:JSON.stringify({
+    name,
+    class:cls,
+    specialty
+   })
+  });
+
+  character=data.character;
+
+  localStorage.setItem('tokyo_character_id',character.id);
+
+  message.innerText='Personagem criado com sucesso!';
+
+  await loadCharacter();
+
+  abrir('personagem');
+
+ }catch(error){
+
+  message.innerText=error.message;
+
+ }
+
+}
+
+async function loadCharacter(){
+
+ const id=localStorage.getItem('tokyo_character_id');
+
+ if(!id){
+  showNoCharacter();
+  return;
+ }
+
+ try{
+
+  const data=await request('/characters/'+encodeURIComponent(id));
+
+  character=data.character;
+  missions=data.missions;
+  inventory=data.inventory;
+
+  renderCharacter();
+  renderMissions();
+  renderInventory();
+  renderDashboard();
+
+  document.getElementById('playerStatus').innerText=
+  'PERSONAGEM: '+character.name;
+
+  document.getElementById('characterId').value=character.id;
+
+ }catch(error){
+
+  character=null;
+  showNoCharacter();
+
+  document.getElementById('playerStatus').innerText=
+  'PERSONAGEM NÃO ENCONTRADO';
+
+ }
+
+}
+
+function showNoCharacter(){
+
+ document.getElementById('creationCard').classList.remove('hidden');
+ document.getElementById('characterCard').classList.add('hidden');
+
+ document.getElementById('playerStatus').innerText=
+ 'PERSONAGEM: NÃO CRIADO';
+
+ document.getElementById('homeMessage').innerText=
+ 'Crie seu personagem para iniciar a aventura.';
+
+}
+
+function renderCharacter(){
+
+ document.getElementById('creationCard').classList.add('hidden');
+ document.getElementById('characterCard').classList.remove('hidden');
+
+ document.getElementById('charDisplay').innerText=character.name;
+ document.getElementById('classDisplay').innerText=character.class;
+ document.getElementById('specialDisplay').innerText=character.specialty;
+ document.getElementById('levelDisplay').innerText=character.level;
+ document.getElementById('xpDisplay').innerText=character.xp;
+
+ document.getElementById('homeLevel').innerText=character.level;
+ document.getElementById('homeXP').innerText=character.xp;
+ document.getElementById('homeCoins').innerText=character.coins;
+ document.getElementById('shopCoins').innerText=character.coins;
+
+ document.getElementById('playerStatus').innerText=
+ 'PERSONAGEM: '+character.name;
+
+ const progress=character.xp%200;
+
+ document.getElementById('xpBar').style.width=
+ (progress/200*100)+'%';
+
+ updateAchievements();
+
+}
+
+function renderDashboard(){
+
+ document.getElementById('homeMissions').innerText=
+ missions.filter(m=>m.completed).length;
+
+ document.getElementById('homeMessage').innerText=
+ 'Sua jornada está em andamento, '+character.name+'.';
+
+}
+
+function renderMissions(){
+
+ const box=document.getElementById('missionList');
+
+ if(!missions.length){
+  box.innerText='Nenhuma missão disponível.';
+  return;
+ }
+
+ box.innerHTML='';
+
+ missions.forEach(m=>{
+
+  const div=document.createElement('div');
+  div.className='mission';
+
+  const title=document.createElement('h3');
+  title.textContent=m.title;
+
+  const desc=document.createElement('p');
+  desc.textContent=m.description;
+
+  const reward=document.createElement('p');
+  reward.className='muted';
+  reward.textContent='Recompensa: '+m.reward+
+  ' créditos • '+m.xp_reward+' XP';
+
+  const button=document.createElement('button');
+  button.className='action';
+  button.textContent=m.completed?'MISSÃO CONCLUÍDA':'CONCLUIR MISSÃO';
+  button.disabled=!!m.completed;
+
+  button.onclick=()=>completeMission(m.id);
+
+  div.append(title,desc,reward,button);
+  box.appendChild(div);
+
+ });
+
+}
+
+async function completeMission(id){
+
+ try{
+
+  const data=await request(
+   '/characters/'+character.id+
+   '/missions/'+id+'/complete',
+   {method:'POST',body:JSON.stringify({})}
+  );
+
+  character=data.character;
+
+  alert(data.message);
+
+  await loadCharacter();
+
+ }catch(error){
+
+  alert(error.message);
+
+ }
+
+}
+
+function renderInventory(){
+
+ const box=document.getElementById('inventoryList');
+
+ box.innerHTML='';
+
+ if(!inventory.length){
+  box.innerText='Seu inventário está vazio.';
+  return;
+ }
+
+ inventory.forEach(item=>{
+
+  const div=document.createElement('div');
+  div.className='item';
+
+  const title=document.createElement('strong');
+  title.textContent=item.item_name;
+
+  const quantity=document.createElement('p');
+  quantity.textContent='Quantidade: '+item.quantity;
+
+  div.append(title,quantity);
+  box.appendChild(div);
+
+ });
+
+}
+
+async function buy(item){
+
+ if(!character){
+  alert('Crie um personagem primeiro.');
+  return;
+ }
+
+ try{
+
+  const data=await request(
+   '/characters/'+character.id+'/shop/buy',
+   {
+    method:'POST',
+    body:JSON.stringify({item})
+   }
+  );
+
+  document.getElementById('shopMessage').innerText=data.message;
+
+  await loadCharacter();
+
+ }catch(error){
+
+  document.getElementById('shopMessage').innerText=error.message;
+
+ }
+
+}
+
+async function loadRanking(){
+
+ const box=document.getElementById('rankingList');
+
+ box.innerText='Carregando...';
+
+ try{
+
+  const data=await request('/ranking');
+
+  box.innerHTML='';
+
+  if(!data.ranking.length){
+   box.innerText='Nenhum personagem no ranking.';
+   return;
+  }
+
+  data.ranking.forEach((p,index)=>{
+
+   const div=document.createElement('div');
+   div.className='item';
+
+   const title=document.createElement('strong');
+   title.textContent=(index+1)+'. '+p.name;
+
+   const info=document.createElement('p');
+   info.textContent=p.class+' • Nível '+p.level+' • '+p.xp+' XP';
+
+   div.append(title,info);
+   box.appendChild(div);
+
+  });
+
+ }catch(error){
+
+  box.innerText=error.message;
+
+ }
+
+}
+
+function playMusic(index){
+
+ const track=musicTracks[index];
+
+ if(!track)return;
+
+ document.getElementById('musicTitle').innerText=track.title;
+
+ document.getElementById('musicFrame').src=
+ 'https://www.youtube.com/embed/'+track.id+
+ '?autoplay=1&rel=0&playsinline=1';
+
+}
+
+function stopMusic(){
+
+ document.getElementById('musicFrame').src='about:blank';
+
+ document.getElementById('musicTitle').innerText=
+ 'Música parada';
+
+}
+
+function readChapter(chapter){
+
+ if(!character){
+  alert('Crie um personagem primeiro.');
+  abrir('personagem');
+  return;
+ }
+
+ let current=Number(localStorage.getItem('tokyo_story')||0);
+
+ if(chapter>current+1){
+  alert('Complete o capítulo anterior primeiro.');
+  return;
+ }
+
+ const stories={
+  1:{
+   title:'CAPÍTULO 1 — O CONVITE',
+   text:'Você recebeu o convite. Uma nova jornada começa. Conheça sua identidade e prepare-se para descobrir os segredos do projeto Tokyo.'
+  },
+  2:{
+   title:'CAPÍTULO 2 — A EQUIPE',
+   text:'Você encontra novos integrantes. Cada um possui uma personalidade diferente. Sua primeira tarefa é construir confiança e conhecer a equipe.'
+  },
+  3:{
+   title:'CAPÍTULO 3 — O PRIMEIRO DESAFIO',
+   text:'Um enigma aparece na central. Observe as pistas, converse com os personagens e descubra a resposta correta.'
+  },
+  4:{
+   title:'CAPÍTULO 4 — CONFIANÇA',
+   text:'Uma decisão difícil surge. Suas escolhas mostram quem você é e como pretende trabalhar com os demais integrantes.'
+  },
+  5:{
+   title:'CAPÍTULO 5 — O DESTINO',
+   text:'A primeira grande etapa termina. Você descobre que o projeto Tokyo é muito maior do que imaginava.'
+  }
  };
 
- localStorage.setItem("tokyo_personagem",JSON.stringify(personagem));
+ const story=stories[chapter];
 
- mostrarPersonagem();
+ localStorage.setItem('tokyo_story',String(Math.max(current,chapter)));
+
+ document.getElementById('storyTitle').innerText=story.title;
+ document.getElementById('storyText').innerText=story.text;
+ document.getElementById('storyProgress').innerText=
+ 'Capítulo '+chapter+' de 5';
+
 }
 
-function mostrarPersonagem(){
+function updateAchievements(){
 
- let dados=localStorage.getItem("tokyo_personagem");
+ if(!character)return;
 
- if(!dados)return;
+ document.getElementById('achievement1').innerText='DESBLOQUEADA';
 
- let p=JSON.parse(dados);
+ if(missions.some(m=>m.completed)){
+  document.getElementById('achievement2').innerText='DESBLOQUEADA';
+ }
 
- document.getElementById("inicio").classList.add("hidden");
- document.getElementById("criacao").classList.add("hidden");
- document.getElementById("painel").classList.remove("hidden");
- document.getElementById("operacao").classList.add("hidden");
+ if(character.level>=5){
+  document.getElementById('achievement3').innerText='DESBLOQUEADA';
+ }
 
- document.getElementById("personagemNome").innerText=p.nome;
- document.getElementById("personagemClasse").innerText=p.classe;
- document.getElementById("personagemEspecialidade").innerText=p.especialidade;
 }
 
-function iniciarJogo(){
- document.getElementById("painel").classList.add("hidden");
- document.getElementById("operacao").classList.remove("hidden");
+function copyId(){
+
+ if(!character)return;
+
+ const id=character.id;
+
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(id)
+  .then(()=>alert('Identificador copiado!'))
+  .catch(()=>alert(id));
+ }else{
+  alert(id);
+ }
+
 }
 
-function novoPersonagem(){
- localStorage.removeItem("tokyo_personagem");
+async function refreshGame(){
 
- document.getElementById("painel").classList.add("hidden");
- document.getElementById("operacao").classList.add("hidden");
- document.getElementById("inicio").classList.remove("hidden");
+ await checkServer();
+ await loadCharacter();
+ await loadRanking();
+
 }
 
-window.onload=mostrarPersonagem;
+async function startGame(){
+
+ await checkServer();
+ await loadCharacter();
+ await loadRanking();
+
+}
+
+startGame();
 
 </script>
 
 </body>
 </html>
-
 
