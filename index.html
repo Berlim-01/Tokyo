@@ -1,46 +1,13 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#090b10"><meta name="description" content="TOKYO RPG — Operação Tokyo">
-  <link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css">
-  <title>TOKYO RPG 3.0</title>
-</head>
-<body>
-<header class="top"><a class="brand" href="/">TOKYO <span>RPG</span></a><nav><a href="#musicas">Músicas</a><a href="#anuncios">Anúncios</a><a href="https://www.instagram.com/jeffeewx/" target="_blank" rel="noopener">Instagram</a><button id="openDev" class="ghost">DEV</button></nav></header>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b09"><title>TOKYO RPG | Operação Tokyo</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="top"><div><small>OPERAÇÃO TOKYO</small><h1>TOKYO <span>RPG</span></h1></div><div class="level"><b id="level">NÍVEL 1</b><small id="xp">0 XP</small></div></header>
+<div class="stats"><div><small>ENERGIA</small><b id="energy">100/100</b></div><div><small>DINHEIRO</small><b id="cash">¥ 500</b></div><div><small>REPUTAÇÃO</small><b id="rep">0</b></div></div>
+<nav class="tabs"><button class="tab active" data-page="home">Início</button><button class="tab" data-page="story">História</button><button class="tab" data-page="missions">Missões</button><button class="tab" data-page="fight">Luta</button><button class="tab" data-page="music">Músicas</button></nav>
 <main>
-<section class="hero">
-  <div class="hero-copy"><p class="eyebrow">OPERAÇÃO TOKYO</p><h1>ENTRE NA<br><span>OPERAÇÃO</span></h1><p>Uma nova experiência começa aqui.</p><div class="actions"><a class="primary" href="#anuncios">Explorar</a><a class="secondary" href="https://www.instagram.com/jeffeewx/" target="_blank" rel="noopener">@jeffeewx</a></div></div>
-  <div id="bannerArea" class="banner-area" hidden></div>
-</section>
-<section id="musicas" class="section">
-  <div class="section-head"><div><p class="eyebrow">TRILHA SONORA</p><h2>Pesquisar músicas</h2></div><span class="muted">YouTube</span></div>
-  <form id="musicSearch" class="music-search">
-    <input id="musicQuery" type="search" placeholder="Digite o nome da música ou artista" aria-label="Pesquisar música" required>
-    <button class="primary" type="submit">Pesquisar</button>
-  </form>
-  <p class="muted small">A pesquisa abre os resultados do YouTube em uma nova aba. A música de fundo continua sendo o MP3 enviado.</p>
-</section>
-<section id="anuncios" class="section"><div class="section-head"><div><p class="eyebrow">PUBLICIDADE</p><h2>Anúncios</h2></div><span class="muted">TOKYO RPG</span></div><div id="ads" class="ads"><p class="muted">Carregando anúncios...</p></div></section>
-</main>
-<footer><span>TOKYO RPG 3.0</span><a href="https://www.instagram.com/jeffeewx/" target="_blank" rel="noopener">Instagram @jeffeewx</a></footer>
-<div class="music-dock"><button id="musicToggle" aria-label="Tocar música">▶</button><div class="music-info"><b>Trilha sonora</b><span id="musicStatus">Música indisponível</span></div><label class="volume">VOL <input id="volume" type="range" min="0" max="1" step=".05" value=".55"></label></div>
-<audio id="bgMusic" loop preload="none"></audio>
-<dialog id="devDialog"><div class="dialog-head"><div><p class="eyebrow">ÁREA RESTRITA</p><h2>Painel DEV</h2></div><button id="closeDev" class="ghost">✕</button></div>
-<div id="loginBox"><label>Senha DEV<input id="devPassword" type="password" autocomplete="current-password" placeholder="Sua senha"></label><button id="loginBtn" class="primary full">Entrar</button></div>
-<div id="adminBox" hidden>
-<div class="admin-grid">
-<label>Título do anúncio<input id="adTitle" maxlength="100" placeholder="Nome da loja ou produto"></label>
-<label>Descrição<textarea id="adDescription" maxlength="500" placeholder="Descrição"></textarea></label>
-<label>Imagem / GIF / vídeo<input id="adFile" type="file" accept="image/*,video/mp4"></label>
-<label>Link de venda<input id="adTarget" type="url" placeholder="https://..."></label>
-<label>Instagram do anúncio<input id="adInstagram" type="url" placeholder="https://instagram.com/..."></label>
-<button id="publishAd" class="primary full">Publicar anúncio</button>
-<hr>
-<h3>Banner principal</h3><label>Arquivo GIF, imagem ou MP4<input id="bannerFile" type="file" accept="image/*,video/mp4"></label>
-<h3>Música de fundo</h3><p class="muted small">Envie um arquivo de áudio que você tenha direito de usar. O navegador pode exigir um toque antes de iniciar.</p><label>Arquivo MP3 / áudio<input id="musicFile" type="file" accept="audio/*"></label>
-<button id="saveMedia" class="secondary full">Salvar banner e música</button>
-</div><h3>Anúncios publicados</h3><div id="adminAds"></div><button id="logoutBtn" class="ghost full">Sair do DEV</button>
-</div><p id="devMessage" class="message" role="status"></p></dialog>
-<script src="/script.js" defer></script>
-</body></html>
+<section id="home" class="page active"><div class="hero"><div class="tag">● SISTEMA ONLINE</div><h2>Bem-vindo a Tokyo.</h2><p>Construa sua reputação, complete missões e enfrente rivais para dominar a cidade.</p><button class="primary" data-go="missions">VER MISSÕES</button></div><div class="panel"><h3>Seu personagem</h3><div class="profile"><div class="avatar">東</div><div><b>Novato de Tokyo</b><small>Classe: Recruta</small><small id="power">Força: 10 · Defesa: 5</small></div></div></div><div class="panel"><h3>Atividade recente</h3><p id="activity">Sua jornada está começando. Escolha uma missão!</p></div></section>
+<section id="story" class="page"><div class="panel"><div class="tag">CAPÍTULO 01</div><h2>Uma cidade, muitos destinos</h2><p>Tokyo nunca dorme. Ao chegar à cidade, você encontra grupos disputando território e respeito. Seu objetivo é crescer, fazer aliados e descobrir quem controla as ruas.</p><p>Converse, treine e complete missões para desbloquear novos desafios. Suas escolhas de progresso ficam salvas neste aparelho.</p><button class="primary" id="storyNext">Continuar história</button><p id="storyText" class="muted">A primeira pista está escondida no distrito central.</p></div></section>
+<section id="missions" class="page"><div class="panel"><h2>Quadro de missões</h2><p class="muted">Complete tarefas para ganhar XP e dinheiro.</p><div id="missionList"></div></div></section>
+<section id="fight" class="page"><div class="panel"><h2>Arena de Tokyo</h2><p class="muted">Enfrente um rival aleatório. A luta é automática e baseada nos atributos do personagem.</p><div class="fighter"><div class="avatar">我</div><div><b>Você</b><small id="playerStats">Força 10 · Defesa 5</small></div><div class="versus">VS</div><div class="avatar rival">?</div><div><b id="enemyName">Rival desconhecido</b><small id="enemyStats">Aguardando luta</small></div></div><button class="primary" id="fightBtn">PROCURAR RIVAL</button><p id="fightResult" class="muted">Prepare-se para o combate.</p></div></section>
+<section id="music" class="page"><div class="panel"><h2>Central de música</h2><p class="muted">Trilha de fundo do jogo</p><div class="track"><div class="disc">♫</div><div class="trackinfo"><b>Tenho Medo (Slowed + Reverb)</b><small>Arquivo MP3 integrado ao projeto</small></div></div><div class="controls"><button id="playBtn" class="primary">▶ Tocar</button><button id="pauseBtn" class="secondary">Ⅱ Pausar</button></div><label>Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.65"></label><p class="muted">O navegador pode bloquear o início automático com som. Se isso acontecer, toque em “Tocar” uma vez.</p><hr><h3>Pesquisar outras músicas</h3><form id="searchForm"><input id="songSearch" placeholder="Nome da música ou artista" required><button class="primary">Pesquisar no YouTube</button></form></div></section>
+</main><footer><span>TOKYO RPG 3.0</span><a href="https://www.instagram.com/jeffeewx/" target="_blank" rel="noopener">Instagram @jeffeewx</a></footer>
+<audio id="bgMusic" src="/audio/tenho-medo-reverb.mp3" loop preload="auto"></audio><script src="app.js"></script></body></html>
