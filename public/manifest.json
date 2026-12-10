@@ -1,0 +1,9 @@
+{
+  "name": "TOKYO RPG",
+  "short_name": "TOKYO RPG",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": []
+}
