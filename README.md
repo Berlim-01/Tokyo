@@ -1,39 +1,28 @@
-# TOKYO RPG V2.0
+# TOKYO RPG 3.0 — início
 
-Jogo web demonstrativo com cadastro, personagem, carteira virtual, missões, inventário, ranking e painel administrativo.
+## Rodar localmente
+1. Instale Node.js 20 ou superior.
+2. No terminal, dentro da pasta do projeto: `npm install`
+3. Defina `DEV_PASSWORD` e `SESSION_SECRET` como variáveis de ambiente.
+4. Rode `npm start` e abra `http://localhost:3000`.
 
-## Requisitos
-- Node.js 20+
-- PostgreSQL
-- Conta em um serviço de hospedagem (o `render.yaml` prepara uma implantação no Render)
+Exemplo Linux/macOS:
+```bash
+DEV_PASSWORD='uma-senha-forte' SESSION_SECRET='uma-chave-aleatoria-longa' npm start
+```
 
-## Executar localmente
-1. Instale Node.js e PostgreSQL.
-2. Crie um banco chamado `tokyo_rpg`.
-3. Copie `.env.example` para `.env` e ajuste `DATABASE_URL`, `JWT_SECRET` e `ADMIN_EMAIL`.
-4. No terminal, dentro da pasta do projeto:
-   ```bash
-   npm install
-   npm start
-   ```
-5. Abra `http://localhost:3000`.
+## Render
+- Serviço: Web Service / Node.
+- Build command: `npm install`
+- Start command: `npm start`
+- Variáveis obrigatórias: `DEV_PASSWORD`, `SESSION_SECRET`.
+- Para dados persistentes, conecte um PostgreSQL e defina `DATABASE_URL`.
+- Para uploads persistentes, monte um Persistent Disk em `/var/data` e defina `UPLOAD_DIR=/var/data/uploads`, `DATA_DIR=/var/data`.
+- `NODE_ENV=production`.
 
-## Publicar no Render
-1. Envie esta pasta para um repositório GitHub.
-2. No Render, escolha **New > Blueprint** e conecte o repositório.
-3. O Render lerá `render.yaml` e criará o serviço e banco de dados.
-4. Preencha `ADMIN_EMAIL` com o mesmo e-mail que será usado na primeira conta administrativa.
-5. Faça o deploy. Abra o endereço gerado pelo Render.
+## Importante
+Este pacote é uma base nova do site, não uma migração da database antiga. Não substitua a versão publicada antes de fazer backup e confirmar o formato da database atual. Sem `DATABASE_URL`, o modo local usa JSON; no Render, o disco do serviço pode ser efêmero.
 
-**Importante:** confira os preços e limites atuais do Render antes de confirmar. O plano gratuito de banco pode ter limitações e não é indicado para guardar dados importantes por longo prazo. Para produção, configure backups e um banco com persistência adequada.
+O MP3 `public/audio/tenho-medo-reverb.mp3` é a trilha de fundo padrão. O site tenta iniciar a reprodução ao abrir; navegadores móveis podem bloquear autoplay com som, então o botão de reprodução permanece disponível. A seção “Pesquisar músicas” abre os resultados da pesquisa no YouTube em uma nova aba; ela não baixa nem incorpora automaticamente as músicas pesquisadas. O Painel DEV ainda pode trocar a trilha de fundo enviando outro arquivo de áudio.
 
-## Administrador
-A conta cujo e-mail corresponder exatamente a `ADMIN_EMAIL` recebe o papel de administrador ao se cadastrar. Cadastre essa conta primeiro e mantenha o e-mail privado. Não compartilhe senhas nem tokens.
-
-## Segurança e escopo
-- Senhas são armazenadas com hash bcrypt.
-- Sessão usa cookie HttpOnly e JWT.
-- Rotas administrativas verificam o papel no banco.
-- O jogo usa créditos fictícios sem valor monetário real.
-- Este projeto é uma base inicial: antes de abrir ao público, adicione verificação de e-mail, recuperação de senha, proteção contra abuso, monitoramento e política de privacidade.
-- Não existe integração com WhatsApp ou Spotify nesta versão.
+O perfil configurado é https://www.instagram.com/jeffeewx/.
