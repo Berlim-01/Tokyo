@@ -15,7 +15,7 @@ Jogo de RPG para navegador, em português, com visual urbano neon inspirado em T
 5. Salve e aguarde a publicação.
 
 ## Recursos incluídos
-- Criação de personagem
+- Tela inicial com banner enviado e botão PLAY\n- Criação de personagem
 - Sistema de nível e experiência
 - HP, energia e créditos
 - Exploração com eventos e combate simplificado
