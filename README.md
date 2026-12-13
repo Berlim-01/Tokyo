@@ -1,16 +1,27 @@
 # TOKYO RPG 3.0
 
-Projeto simples para Node.js/Render. A interface fica em `public/`, o servidor em `server.js` e a trilha MP3 já está em `public/audio/tenho-medo-reverb.mp3`.
+Jogo de RPG para navegador, em português, com visual urbano neon inspirado em Tóquio.
 
-## Rodar localmente
-1. Instale Node.js.
-2. Execute `npm install`.
-3. Execute `npm start`.
-4. Abra `http://localhost:3000`.
+## Como jogar
+1. Extraia o ZIP.
+2. Abra `index.html` no navegador.
+3. Crie seu personagem e comece a explorar Shinjuku.
 
-## Render
-Crie um Web Service ligado ao repositório. Build command: `npm install`. Start command: `npm start`.
+## Publicar no GitHub Pages
+1. Envie os arquivos e pastas deste projeto para a raiz do repositório.
+2. No GitHub, abra **Settings → Pages**.
+3. Em **Build and deployment**, escolha **Deploy from a branch**.
+4. Selecione a branch `main` (ou `principal`) e a pasta `/ (root)`.
+5. Salve e aguarde a publicação.
 
-O progresso do jogo fica salvo no navegador do jogador (localStorage). A pesquisa de músicas abre resultados do YouTube em nova aba. A reprodução automática com som pode ser bloqueada pelo navegador; nesse caso, toque em Tocar uma vez.
+## Recursos incluídos
+- Criação de personagem
+- Sistema de nível e experiência
+- HP, energia e créditos
+- Exploração com eventos e combate simplificado
+- Missão inicial com recompensa
+- Inventário e kit médico
+- Salvamento automático no navegador
+- Interface responsiva para celular e computador
 
-A pasta `public/audio` precisa ser mantida ao enviar o projeto.
+O progresso fica salvo no armazenamento local do navegador e neste dispositivo.
